@@ -10,7 +10,7 @@ class CustomerRemoteDataSource(
 
     suspend fun getCustomers(): List<CustomerDto> {
 
-        return api.getCustomers().data
+        return api.getCustomers()
     }
 
     suspend fun saveCustomer(

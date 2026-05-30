@@ -12,7 +12,7 @@ class CustomerApi(
     private val baseUrl: String
 ) {
 
-    suspend fun getCustomers(): ApiResponse<CustomerDto>{
+    suspend fun getCustomers(): List<CustomerDto> {
 
         return client.get(
             "$baseUrl/customers"

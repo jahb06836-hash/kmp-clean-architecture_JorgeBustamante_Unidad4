@@ -38,18 +38,26 @@ class CustomerViewModel @Inject constructor(
         }
     }
 
+    // Propósito: Administra los eventos de la pantalla, forzando la recarga en tiempo real tras guardar o borrar de MySQL.
     fun onEvent(event: CustomerEvent) {
         when (event) {
 
             is CustomerEvent.SaveCustomer -> {
                 scope.launch {
-                    saveCustomerUseCase(event.customer)
+                    // Guarda el registro en MySQL y espera a que termine
+                    launch { saveCustomerUseCase(event.customer) }.join()
+                    // Refresca la interfaz automáticamente
+                    observeCustomers()
                 }
             }
 
             is CustomerEvent.DeleteCustomer -> {
                 scope.launch {
-                    deleteCustomerUseCase(event.id)
+                    // 1. 🔹 Lanza el borrado a Bun y con '.join()' obligamos a esperar a que termine la petición de red
+                    launch { deleteCustomerUseCase(event.id) }.join()
+
+                    // 2. 🔹 Recarga la lista fresca de la base de datos de inmediato
+                    observeCustomers()
                 }
             }
         }

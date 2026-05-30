@@ -1,5 +1,6 @@
 package edu.itvo.kmp1.feature.customer.core.repository
 
+import edu.itvo.kmp1.feature.products.domain.model.Product
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -51,4 +52,4 @@ abstract class BaseInMemoryRepository<T, ID>(
             }
         }
     }
-}
+    }
